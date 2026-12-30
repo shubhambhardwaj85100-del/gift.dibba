@@ -193,4 +193,8 @@ document.addEventListener('click',e=>{
     const x=[['Naam','nm'],['Pincode','pin'],['Tareekh','dt'],['Card message','ms'],['Dibbe ka size','bs'],['Card ka size','cs'],['Customisation','cu']].filter(f=>$(f[1]).value.trim()).map(f=>f[0]+': '+$(f[1]).value.trim());
     a.href=`https://wa.me/${PHONE}?text=`+encodeURIComponent([a.dataset.base,...x].join('\n'));
   }
- 
+   if(e.target.closest('#bulk'))$('bulk').href=`https://wa.me/${PHONE}?text=`+encodeURIComponent(`Namaste, mujhe ${$('bq').value} dibbon ka bulk daam chahiye.`);
+});
+</script>
+</body>
+</html>
