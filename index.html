@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GiftDibba</title>
+<meta name="claude:search" content="GiftDibba is a Hinglish online shop for gift boxes and greeting cards. Visitors add items to a cart and send the order on WhatsApp. Plum and marigold boutique design with drawn product art.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf7f4;--card:#fff;--ink:#2a0f26;--brand:#4b1442;--on:#fff;--link:#8a1f6f;--gold:#e9a93a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#190916;--card:#2a1125;--ink:#f8eaf4;--link:#f3a6dc;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#190916;--card:#2a1125;--ink:#f8eaf4;--link:#f3a6dc;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 'DM Sans',system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0}
+.wrap{max-width:960px;margin:auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0;gap:12px}
+.logo{font-size:1.6rem}
+a{color:var(--link)}
+.hero{background:var(--brand);color:var(--on);padding:56px 0}
+h1{font-size:clamp(2.4rem,10vw,4.5rem);max-width:12ch}
+h2{font-size:2rem;margin:48px 0 16px}
+.btn{font:700 .95rem 'DM Sans',system-ui,sans-serif;background:var(--gold);color:#2a0f26;border:0;border-radius:6px;padding:11px 18px;cursor:pointer;text-decoration:none;display:inline-block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.item{background:var(--card);border-radius:14px;overflow:hidden;padding-bottom:16px}
+.item h3,.item p,.item .row{margin:10px 16px 0}
+.art{height:200px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 18%,var(--card))}
+.box{width:130px;height:100px;margin-top:24px;position:relative;border-radius:4px;background:linear-gradient(90deg,transparent 43%,var(--gold) 43% 57%,transparent 57%),var(--c);box-shadow:0 14px 18px #0004}
+.box:before{content:'';position:absolute;inset:-6px -8px auto;height:26px;background:inherit;border-radius:4px;box-shadow:0 4px 0 #0003}
+.box:after{content:'🎀';position:absolute;top:-36px;width:100%;text-align:center;font-size:32px}
+.greet{width:125px;height:170px;position:relative;left:0;padding:0;border:0;background:none;perspective:700px;cursor:pointer;transition:left .5s}
+.greet span{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:10px;border-radius:3px 8px 8px 3px;box-shadow:0 10px 16px #0004}
+.in{background:#fffaf0;color:#2a0f26;font:400 .85rem/1.5 'DM Sans',sans-serif}
+.cover{background:linear-gradient(90deg,#0004,transparent 10%),var(--c);color:#fff;font:600 1.15rem/1.6 Fraunces,Georgia,serif;outline:2px solid var(--gold);outline-offset:-9px;transform-origin:left;transition:transform .7s}
+.greet.open{left:55px}
+.greet.open .cover{transform:rotateY(-158deg);color:transparent}
+.cover::after{content:'GD';white-space:pre;position:absolute;right:11px;bottom:11px;width:20px;height:20px;border-radius:50%;display:grid;place-content:center;background:radial-gradient(circle at 30% 30%,#fff0b8,#c8902a);border:1px dashed #6b4508;color:#3d2704;font:700 7px/1 'DM Sans',sans-serif}
+.greet.open .cover::after{opacity:0}
+@media(prefers-reduced-motion:reduce){.greet,.cover{transition:none}}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#cart,.panel,details{background:var(--card);border-radius:14px;padding:18px}
+label{display:block;margin:8px 0}
+input:not([type=checkbox]),select,textarea{display:block;width:100%;font:inherit;padding:9px;border:1px solid #8a6a84;border-radius:6px;background:var(--bg);color:var(--ink)}
+details{margin:8px 0}
+.item[hidden]{display:none}
+#cart .row{margin:8px 0}
+footer{margin-top:48px;background:var(--brand);color:var(--on);padding:28px 0}
+footer a{color:var(--gold)}
+</style>
+</head>
+<body>
+<nav class="wrap"><div class="logo">🎁 GiftDibba</div><a href="#gifts">Sabhi gifts</a><a href="#boxes">Dibbe</a><a href="#cart">Cart (<span id="n">0</span>)</a></nav>
+<header class="hero"><div class="wrap"><h1>Har khushi ka apna dibba</h1><p>Gift boxes aur greeting cards, WhatsApp par order.</p><a class="btn" href="#boxes">Dibbe dekhein</a></div></header>
+<main class="wrap">
+<section id="gifts" hidden><h2>Sabhi gifts</h2><label>Gift dhoondhein<input id="gq" type="search" placeholder="Jaise mug ya watch"></label><label>Category<select id="gc"><option value="">Sabhi</option></select></label><p id="gn" role="status"></p><div class="grid" id="g3"></div></section>
+<div id="home"><h2 id="boxes">Gift dibbe</h2>
+<div class="grid panel"><label>Mauka<select id="occ"><option value="">Sabhi</option><option>Birthday</option><option>Shaadi aur Anniversary</option><option>Tyohaar</option><option>Pyaar</option><option>Baby</option><option>Office</option></select></label><label>Budget<select id="max"><option value="999999999">Koi bhi</option><option value="500">₹500 tak</option><option value="1000">₹1,000 tak</option><option value="2000">₹2,000 tak</option><option value="5000">₹5,000 tak</option><option value="10000">₹10,000 tak</option><option value="25000">₹25,000 tak</option><option value="50000">₹50,000 tak</option><option value="100000">₹1 lakh tak</option></select></label></div>
+<p id="none" hidden>Is filter mein koi dibba nahi hai. Budget ya mauka badal kar dekhein.</p>
+<div class="grid" id="g0"></div>
+<h2>Apna dibba banayein</h2><div class="panel"><div id="own"></div><p><b>Kul: ₹<span id="ot">0</span></b></p><button class="btn" type="button" id="add">Apna dibba cart mein daalein</button><p id="oe" role="status"></p></div>
+<h2>Greeting cards</h2><label>Card dhoondhein<input id="cq" type="search" placeholder="Jaise Diwali ya Janamdin"></label><p id="cn" hidden>Aisa card nahi mila. Doosra shabd likh kar dekhein.</p><div class="grid" id="g1"></div></div>
+<h2>Aapka cart</h2><div id="cart"></div>
+<h2>Size, customisation aur delivery</h2><div class="panel"><label>Aapka naam<input id="nm" autocomplete="name"></label><label>Delivery pincode<input id="pin" inputmode="numeric" maxlength="6"></label><label>Delivery tareekh<input id="dt" type="date"></label><label>Dibbe ka size<select id="bs"><option value="">Chuniye</option><option>Chhota (6 x 6 x 3 inch)</option><option>Medium (10 x 8 x 4 inch)</option><option>Bada (14 x 12 x 6 inch)</option><option>Apna size (neeche likhein)</option></select></label><label>Card ka size<select id="cs"><option value="">Chuniye</option><option>Chhota A6 (4.1 x 5.8 inch)</option><option>Medium A5 (5.8 x 8.3 inch)</option><option>Bada A4 (8.3 x 11.7 inch)</option><option>Apna size (neeche likhein)</option></select></label><label>Customisation: rang, naam, photo, size ya kuch aur<textarea id="cu" rows="3"></textarea></label><p>Size aur customisation ke hisaab se daam badal sakta hai. Pakka daam WhatsApp par batayenge.</p><label>Card par likhne ka message<textarea id="ms" rows="3"></textarea></label><p>Delivery charge aur tareekh WhatsApp par confirm hogi.</p><p id="err" role="status"></p></div>
+<h2>Bulk order</h2><div class="panel"><p>Office, shaadi ke return gifts ya tyohaar ke liye.</p><label>Kitne dibbe chahiye?<input id="bq" type="number" min="10" value="25"></label><a class="btn" id="bulk" target="_blank" rel="noopener" href="https://wa.me/918510047874">Bulk daam poochhein</a></div>
+<h2>Sawal jawab</h2><details><summary>Order kaise karein?</summary>Cart mein saman daalein, details bharein aur WhatsApp button dabayein. Message bhejne ke baad hum confirm karenge.</details><details><summary>Payment kaise hoga?</summary>Payment ka tareeka WhatsApp par confirm karein.</details>
+</main>
+<footer><div class="wrap"><div class="logo">GiftDibba</div><p><a target="_blank" rel="noopener" href="https://wa.me/918510047874">WhatsApp par baat karein</a></p></div></footer>
+<script>
+const PHONE="918510047874";
+// [type, naam, vivran, daam, rang]
+const P=[
+[0,"Birthday Dibba","Chocolate, mug aur greeting card",499,"#b80f5e"],
+[0,"Shaadi Dibba","Dry fruits, diya aur mithai box",999,"#8e1b1b"],
+[0,"Tyohaar Dibba","Diye, sweets aur sajawat",699,"#c75d0a"],
+[0,"Pyaar Dibba","Photo frame, candle aur chocolate",799,"#5b2a86"],
+[1,"Janamdin Card","Happy Birthday",99,"#0f6e78"],
+[1,"Shaadi Card","Shubh Vivah",149,"#8e1b1b"],
+[1,"Shukriya Card","Dil se Shukriya",99,"#2f6b3a"],
+[0,"Anniversary Dibba","Couple mug, candle aur chocolate",899,"#9c1c4b"],
+[0,"Baby Dibba","Soft toy, baby kapde aur blanket",1199,"#2f7fa8"],
+[0,"Rakhi Dibba","Rakhi, mithai aur roli chawal",399,"#a8481a"],
+[0,"Office Dibba","Diary, pen aur coffee mug",649,"#1f4e5f"]];
+const p5={4:'Janamdin mubarak! Aapka har din khushiyon se bhara ho.',5:'Nayi zindagi ki dheron shubhkaamnayein.',6:'Aapke saath aur pyaar ke liye shukriya.'};
+document.addEventListener('click',e=>{const g=e.target.closest('.greet');if(g)g.setAttribute('aria-pressed',g.classList.toggle('open'))});
+const BOX=`<svg viewBox="0 0 200 185" width="210" height="195">
+<defs><linearGradient id="s" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient><linearGradient id="r" x2="1" y2=".4"><stop stop-color="#a8741c"/><stop offset=".45" stop-color="#ffe9a8"/><stop offset="1" stop-color="#b98322"/></linearGradient><radialGradient id="h"><stop stop-opacity=".45"/><stop offset="1" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="104" cy="160" rx="96" ry="24" fill="url(#h)"/>
+<g style="fill:var(--c)"><path d="M30 75L100 105V167L30 137ZM100 105L170 75V137L100 167Z"/></g>
+<path d="M30 75L100 105V167L30 137Z" opacity=".18"/><path d="M100 105L170 75V137L100 167Z" opacity=".38"/>
+<path d="M30 90L100 120L170 90V100L100 130L30 100Z" opacity=".22"/>
+<g style="fill:var(--c)"><path d="M24 58L100 26L176 58V76L100 110L24 76Z"/></g>
+<path d="M24 58L100 92V110L24 76Z" opacity=".08"/><path d="M100 92L176 58V76L100 110Z" opacity=".28"/><path d="M24 58L100 26L176 58L100 92Z" fill="url(#s)"/>
+<path fill="url(#r)" d="M57 87L73 94V155L57 148ZM127 93L143 87V148L127 155ZM57 73L73 80V98L57 91ZM127 80L143 73V91L127 98ZM57 73L73 80L149 47L133 40ZM127 80L143 73L67 40L51 47Z"/>
+<g fill="url(#r)" stroke="#8a5d12" stroke-width=".8"><path d="M100 58L86 78L93 76L96 83ZM100 58L118 77L111 76L109 83Z"/><path d="M100 58C80 62 52 54 62 40C72 28 94 46 100 58ZM100 58C120 62 148 54 138 40C128 28 106 46 100 58Z"/><ellipse cx="100" cy="56" rx="9" ry="7"/></g>
+<path d="M24 58L100 92L176 58" fill="none" stroke="#fff" stroke-opacity=".45"/><g transform="translate(152 120) scale(.5)"><circle r="15" fill="url(#r)" stroke="#7a500c" stroke-width="1.5"/><circle r="11.5" fill="none" stroke="#7a500c" stroke-dasharray="2 1.5"/><text y="2" text-anchor="middle" font-size="10" font-weight="700" fill="#3d2704">GD</text><text y="8" text-anchor="middle" font-size="3.6" fill="#3d2704">GiftDibba</text></g></svg>`;
+const MORE="Happy Anniversary,Sagai Mubarak,Baby Mubarak,Naamkaran,Mundan,Griha Pravesh,Pehla Janamdin,Sweet 16,18va Janamdin,50va Janamdin,60va Janamdin,Silver Jubilee,Golden Jubilee,Happy Diwali,Happy Holi,Raksha Bandhan,Bhai Dooj,Karva Chauth,Dussehra,Navratri,Ganesh Chaturthi,Janmashtami,Makar Sankranti,Lohri,Baisakhi,Onam,Pongal,Chhath Puja,Eid Mubarak,Bakrid Mubarak,Christmas,Gurpurab,Mahavir Jayanti,Buddha Purnima,Navroz,Naya Saal,Independence Day,Republic Day,Mother's Day,Father's Day,Teacher's Day,Friendship Day,Valentine's Day,Women's Day,Children's Day,Doctor's Day,Badhai Ho,Nayi Naukri,Promotion,Graduation,Best of Luck,Retirement,Vidaai,Jaldi Theek Ho,Maaf Kijiye,Yaad Aati Hai,I Love You,Shubh Yatra,Nayi Gaadi,Nayi Dukaan,Shradhanjali".split(',');
+const SPECIAL={'Jaldi Theek Ho':'Aap jaldi se swasth ho jayein.','Maaf Kijiye':'Galti ho gayi, dil se maafi.','Yaad Aati Hai':'Aapki bahut yaad aati hai.','I Love You':'Aap mere liye bahut khaas hain.','Vidaai':'Aage ke safar ke liye shubhkaamnayein.','Shradhanjali':'Is dukh ki ghadi mein hum aapke saath hain.'};
+const RANG=['#b80f5e','#8e1b1b','#a8481a','#5b2a86','#0f6e78','#2f6b3a','#1f4e5f','#7a2e5d'];
+MORE.forEach((n,k)=>{p5[P.length]=SPECIAL[n]||'Dil se shubhkaamnayein aur dher saara pyaar.';P.push([1,n+' Card',n,99,n==='Shradhanjali'?'#4a4a52':RANG[k%8]])});
+const qty=P.map(()=>0),cart=document.getElementById('cart');
+P.forEach(([t,name,info,price,c],i)=>{
+  const art=t?`<button type="button" class="greet" aria-pressed="false" aria-label="${name} kholein ya band karein"><span class="in">${p5[i]}</span><span class="cover">✿<br>${info}<br>✿</span></button>`:BOX;
+  document.getElementById('g'+t).insertAdjacentHTML('beforeend',`<div class="item" style="--c:${c}"><div class="art">${art}</div><h3>${name}</h3><p>${t?'Card kholne ke liye tap karein':info}</p><div class="row"><b>₹${price}</b><button class="btn" data-i="${i}" data-d="1">Cart mein daalein</button></div></div>`);
+});
+function draw(){
+  let total=0,n=0,lines=[],html='';
+  P.forEach((p,i)=>{
+    if(!qty[i])return;
+    total+=p[3]*qty[i];n+=qty[i];
+    lines.push(`${p[1]} x ${qty[i]}`);
+    html+=`<div class="row"><span>${p[1]} × ${qty[i]}</span><span><button class="btn" data-i="${i}" data-d="-1" aria-label="Kam karein">−</button> <button class="btn" data-i="${i}" data-d="1" aria-label="Badhayein">+</button></span></div>`;
+  });
+  document.getElementById('n').textContent=n;
+  if(!n){cart.textContent='Cart khaali hai. Upar se koi dibba ya card chuniye.';return}
+  const msg=encodeURIComponent(`Namaste GiftDibba, mera order:\n${lines.join('\n')}\nKul: ₹${total}`);
+  cart.innerHTML=html+`<div class="row"><b>Kul: ₹${total}</b><a class="btn" id="send" target="_blank" rel="noopener" href="https://wa.me/${PHONE}?text=${msg}">WhatsApp par order bhejein</a></div>`;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-i]');
+  if(!b)return;
+  qty[b.dataset.i]=Math.max(0,qty[b.dataset.i]+Number(b.dataset.d));
+  draw();
+});
+draw();
+const $=id=>document.getElementById(id);
+const G={
+'Ghar sajawat':'🕯️ Scented Candle 249;🪔 Peetal Diya Set 399;🖼️ Photo Frame 299;🏺 Ceramic Vase 599;🕰️ Wall Clock 799;🪴 Money Plant 349;🌵 Cactus Pot 199;🪞 Decor Mirror 899;💡 Night Lamp 499;🎐 Wind Chime 299;🛕 Chhota Mandir 1299;🌼 Toran 249;🛋️ Cushion Set 699',
+'Mithai aur snacks':'🍫 Chocolate Box 349;🍬 Toffee Jar 199;🥜 Dry Fruit Box 899;🍪 Cookie Tin 299;🍯 Shahad Jar 349;🍵 Chai Set 449;☕ Coffee Kit 599;🎂 Cake 549;🧁 Cupcake Box 399;🍭 Candy Bouquet 449;🍡 Mithai Box 499;🍿 Popcorn Tin 249;🥭 Achaar Set 399',
+'Fashion':'⌚ Wrist Watch 1499;👜 Handbag 1199;👛 Ladies Purse 599;👝 Clutch 699;👞 Formal Shoes 1999;🧣 Stole 449;👔 Tie Set 499;🕶️ Sunglasses 799;🧢 Cap 299;👕 Print T-shirt 449;🧦 Socks Set 249;🥻 Saree 1899;👟 Sneakers 2499',
+'Jewellery aur beauty':'💍 Ring 999;📿 Mala 399;✨ Earrings 499;👑 Tiara 699;💄 Lipstick Set 799;💅 Nail Kit 449;🧴 Lotion Set 599;🧼 Handmade Sabun 299;🌸 Perfume 899;🪥 Kanghi Set 199;💎 Jewellery Box 649;🛁 Bath Kit 749;🌿 Mehndi Kit 249',
+'Bachchon ke liye':'🧸 Teddy Bear 499;🚗 Toy Car 349;🧩 Puzzle 249;🪁 Patang Set 149;🎨 Colour Kit 299;🪀 Yo-yo 99;🚂 Toy Train 799;🪆 Gudiya 449;🎲 Board Game 399;🎒 School Bag 899;🤖 Robot Toy 999;🛴 Scooter 1999;🎈 Balloon Kit 199',
+'Electronics':'🎧 Headphones 1499;🔊 Bluetooth Speaker 1299;🔋 Power Bank 999;⌚ Smart Band 1799;🖱️ Wireless Mouse 499;⌨️ Keyboard 899;📷 Instant Camera 6999;📻 Retro Radio 1599;🔦 LED Torch 349;🔌 Charger Kit 599;🎤 Karaoke Mic 799;📱 Mobile Stand 249;🎮 Game Controller 1899',
+'Office aur padhai':'📔 Diary 249;🖊️ Pen Set 299;☕ Coffee Mug 199;🗂️ File Organiser 399;📚 Kitab Set 699;🔖 Bookmark Set 99;💼 Laptop Bag 1299;🗓️ Desk Calendar 199;🧮 Calculator 349;📌 Planner Board 449;🌍 Globe 799;🍶 Water Bottle 399;🔑 Keychain 99',
+'Shauk aur sport':'🏏 Cricket Bat 1299;⚽ Football 599;🏸 Badminton Set 899;♟️ Chess Set 499;🎸 Guitar 3999;🧘 Yoga Mat 599;🏓 Table Tennis Set 699;🏀 Basketball 799;🧦 Knitting Kit 449;🎨 Painting Set 699;🏕️ Camping Tent 2999;🥊 Boxing Gloves 1199;🪈 Bansuri 299'};
+let k=0;
+for(const [cat,list] of Object.entries(G)){
+  $('gc').add(new Option(cat));
+  for(const item of list.split(';')){
+    const w=item.split(' '),em=w.shift(),price=+w.pop(),name=w.join(' '),i=P.push([3,name,'',price])-1;qty.push(0);
+    $('g3').insertAdjacentHTML('beforeend',`<div class="item" data-c="${cat}" style="--c:${RANG[k++%8]}"><div class="art" aria-hidden="true"><span style="font-size:96px;line-height:1.2;filter:drop-shadow(0 12px 8px #0006)">${em}</span></div><h3>${name}</h3><div class="row"><b>₹${price}</b><button class="btn" data-i="${i}" data-d="1">Cart mein daalein</button></div></div>`);
+  }
+}
+function gf(){
+  const q=$('gq').value.trim().toLowerCase(),c=$('gc').value;let n=0;
+  document.querySelectorAll('#g3 .item').forEach(el=>{el.hidden=!((!c||el.dataset.c===c)&&el.querySelector('h3').textContent.toLowerCase().includes(q));if(!el.hidden)n++});
+  $('gn').textContent=n?n+' gifts':'Koi gift nahi mila. Doosra shabd likh kar dekhein.';
+}
+$('gq').oninput=$('gc').onchange=gf;gf();
+function view(){
+  const h=location.hash;
+  if(h==='#cart')return;
+  const g=h==='#gifts';
+  $('gifts').hidden=!g;$('home').hidden=g;document.querySelector('.hero').hidden=g;
+  if(g)scrollTo(0,0);else if(h==='#boxes')$('boxes').scrollIntoView();
+}
+addEventListener('hashchange',view);view();
+const OCC={'Birthday Dibba':'Birthday','Shaadi Dibba':'Shaadi','Tyohaar Dibba':'Tyohaar','Pyaar Dibba':'Pyaar','Anniversary Dibba':'Anniversary','Baby Dibba':'Baby','Rakhi Dibba':'Tyohaar','Office Dibba':'Office'};
+function filter(){
+  let seen=0;
+  document.querySelectorAll('#g0 .item').forEach(el=>{
+    const name=el.querySelector('h3').textContent,p=P.find(x=>x[1]===name);
+    el.hidden=!(($('occ').value===''||$('occ').value.includes(OCC[name]))&&p[3]<=+$('max').value);
+    if(!el.hidden)seen++;
+  });
+  $('none').hidden=seen>0;
+}
+$('cq').oninput=()=>{
+  const q=$('cq').value.trim().toLowerCase();let seen=0;
+  document.querySelectorAll('#g1 .item').forEach(el=>{el.hidden=!el.querySelector('h3').textContent.toLowerCase().includes(q);if(!el.hidden)seen++});
+  $('cn').hidden=seen>0;
+};
+$('occ').onchange=$('max').onchange=filter;
+const E=[['Chocolate',149],['Coffee mug',199],['Scented candle',179],['Photo frame',249],['Dry fruits',349],['Soft toy',299],['Greeting card',99]];
+E.forEach(([n,d],i)=>$('own').insertAdjacentHTML('beforeend',`<label><input type="checkbox" value="${i}"> ${n} (₹${d})</label>`));
+const picked=()=>[...document.querySelectorAll('#own input:checked')].map(x=>E[x.value]);
+$('own').onchange=()=>$('ot').textContent=picked().reduce((s,x)=>s+x[1],0);
+let made=0;
+$('add').onclick=()=>{
+  const s=picked();
+  if(!s.length){$('oe').textContent='Pehle kam se kam ek cheez chuniye.';return}
+  P.push([2,`Apna Dibba ${++made} (${s.map(x=>x[0]).join(', ')})`,'',s.reduce((t,x)=>t+x[1],0)]);qty.push(1);draw();
+  $('oe').textContent='Aapka dibba cart mein aa gaya.';
+};
+const d=new Date();$('dt').min=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+document.addEventListener('click',e=>{
+  const a=e.target.closest('#send');
+  if(a){
+    const pin=$('pin').value.trim();
+    if(pin&&!/^\d{6}$/.test(pin)){e.preventDefault();$('err').textContent='Pincode 6 ank ka likhein.';$('pin').focus();return}
+    $('err').textContent='';
+    a.dataset.base=a.dataset.base||new URL(a.href).searchParams.get('text');
+    const x=[['Naam','nm'],['Pincode','pin'],['Tareekh','dt'],['Card message','ms'],['Dibbe ka size','bs'],['Card ka size','cs'],['Customisation','cu']].filter(f=>$(f[1]).value.trim()).map(f=>f[0]+': '+$(f[1]).value.trim());
+    a.href=`https://wa.me/${PHONE}?text=`+encodeURIComponent([a.dataset.base,...x].join('\n'));
+  }
+ 
